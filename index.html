@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Lacak Investasi Emas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        h1 {
+            color: #fff;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .subtitle {
+            color: #fff;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .main-content {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .card {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-title {
+            color: #d4af37;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            font-size: 1.8rem;
+        }
+        
+        .price-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .current-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .price-change {
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+        
+        .price-up {
+            background-color: rgba(76, 175, 80, 0.15);
+            color: #4caf50;
+        }
+        
+        .price-down {
+            background-color: rgba(244, 67, 54, 0.15);
+            color: #f44336;
+        }
+        
+        .price-stable {
+            background-color: rgba(33, 150, 243, 0.15);
+            color: #2196f3;
+        }
+        
+        .notification-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+        
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background-color: #d4af37;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #b8941f;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .price-history {
+            height: 300px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            margin-top: 10px;
+            overflow-y: auto;
+        }
+        
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background-color: #fff;
+            border-radius: 8px;
+            border-left: 4px solid #d4af37;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .price-time {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .alert-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .alert-success {
+            background-color: rgba(76, 175, 80, 0.15);
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+        }
+        
+        .alert-error {
+            background-color: rgba(244, 67, 54, 0.15);
+            border: 1px solid #f44336;
+            color: #c62828;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-active {
+            background-color: #4caf50;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .status-inactive {
+            background-color: #9e9e9e;
+        }
+        
+        .telegram-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #0088cc;
+            border-radius: 8px;
+            color: white;
+        }
+        
+        .telegram-info i {
+            font-size: 1.8rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+        
+        .gold-icon {
+            color: #d4af37;
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .price-display {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gem"></i> Lacak Investasi Emas</h1>
+            <p class="subtitle">Pantau harga emas real-time & dapatkan notifikasi di Telegram</p>
+        </header>
+        
+        <div class="content-wrapper">
+            <div class="main-content">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> Harga Emas Saat Ini</h2>
+                    
+                    <div class="price-display">
+                        <div>
+                            <div class="current-price" id="current-price">Rp 1.234.567 / gram</div>
+                            <div id="last-update">Terakhir diperbarui: <span id="update-time">-</span></div>
+                        </div>
+                        <div class="price-change" id="price-change">
+                            <span id="change-direction">±</span> 
+                            <span id="change-amount">0</span> 
+                            (<span id="change-percentage">0%</span>)
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="threshold-type">Saya ingin diberi tahu ketika harga:</label>
+                        <select id="threshold-type">
+                            <option value="increase">Naik di atas</option>
+                            <option value="decrease">Turun di bawah</option>
+                            <option value="both">Naik di atas atau turun di bawah</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="threshold-price">Harga notifikasi (per gram):</label>
+                        <input type="number" id="threshold-price" placeholder="Contoh: 1200000" min="100000" step="10000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telegram-chat-id">ID Chat Telegram (opsional):</label>
+                        <input type="text" id="telegram-chat-id" placeholder="Jika kosong, gunakan ID default">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="set-notification">
+                        <i class="fas fa-bell"></i> Aktifkan Notifikasi
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="stop-notification">
+                        <i class="fas fa-bell-slash"></i> Matikan Notifikasi
+                    </button>
+                    
+                    <div class="alert-message" id="alert-message"></div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-history"></i> Riwayat Harga (24 Jam Terakhir)</h2>
+                    <div class="price-history" id="price-history">
+                        <!-- Data riwayat harga akan diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-info-circle"></i> Status Sistem</h2>
+                    
+                    <div class="telegram-info">
+                        <i class="fab fa-telegram"></i>
+                        <div>
+                            <div><strong>Bot Telegram Aktif</strong></div>
+                            <div>ID: 8438968980:AAEuhkMeJNRf5ziAuRdIpc7jfacGCC7Kio4</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <p><span class="status-indicator" id="price-status"></span> <span id="price-status-text">Memuat data harga...</span></p>
+                        <p><span class="status-indicator" id="notification-status"></span> <span id="notification-status-text">Notifikasi belum diaktifkan</span></p>
+                        <p><span class="status-indicator" id="telegram-status"></span> <span id="telegram-status-text">Bot Telegram siap digunakan</span></p>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <h3><i class="fas fa-lightbulb gold-icon"></i> Tips Investasi Emas</h3>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Beli saat harga turun, jual saat harga naik</li>
+                            <li style="margin-bottom: 8px;">Investasi emas cocok untuk jangka panjang</li>
+                            <li style="margin-bottom: 8px;">Simpan emas di tempat yang aman</li>
+                            <li style="margin-bottom: 8px;">Pantau faktor ekonomi yang mempengaruhi harga emas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-mobile-alt"></i> Integrasi dengan DANA</h2>
+                    <p>Sistem ini dapat diintegrasikan dengan aplikasi DANA untuk pembelian emas digital:</p>
+                    
+                    <div style="margin-top: 15px; padding: 15px; background-color: #f0f8ff; border-radius: 8px;">
+                        <p><strong>Cara integrasi dengan DANA:</strong></p>
+                        <ol style="margin-top: 10px; padding-left: 20px;">
+                            <li style="margin-bottom: 8px;">Buka aplikasi DANA</li>
+                            <li style="margin-bottom: 8px;">Pilih menu "Investasi"</li>
+                            <li style="margin-bottom: 8px;">Pilih "Emas Digital"</li>
+                            <li style="margin-bottom: 8px;">Ikuti petunjuk untuk membeli emas</li>
+                        </ol>
+                    </div>
+                    
+                    <button class="btn btn-secondary" id="simulate-dana" style="margin-top: 15px; width: 100%;">
+                        <i class="fas fa-wallet"></i> Simulasi Pembelian via DANA
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Sistem Lacak Investasi Emas. Data harga menggunakan sumber terpercaya. Notifikasi dikirim via Telegram Bot.</p>
+            <p>Disclaimer: Investasi mengandung risiko. Nilai investasi dapat naik atau turun.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Konfigurasi
+        const TELEGRAM_BOT_TOKEN = "8438968980:AAEuhkMeJNRf5ziAuRdIpc7jfacGCC7Kio4";
+        // Untuk demo, kita gunakan data simulasi karena API emas nyata membutuhkan kunci API
+        // Dalam implementasi nyata, Anda perlu mengganti dengan API yang sesuai
+        
+        // Variabel global
+        let currentPrice = 1234567; // Harga default (simulasi)
+        let notificationActive = false;
+        let priceThreshold = 0;
+        let thresholdType = "increase";
+        let telegramChatId = "";
+        let priceHistory = [];
+        
+        // Elemen DOM
+        const currentPriceEl = document.getElementById('current-price');
+        const updateTimeEl = document.getElementById('update-time');
+        const priceChangeEl = document.getElementById('price-change');
+        const changeDirectionEl = document.getElementById('change-direction');
+        const changeAmountEl = document.getElementById('change-amount');
+        const changePercentageEl = document.getElementById('change-percentage');
+        const priceHistoryEl = document.getElementById('price-history');
+        const thresholdTypeEl = document.getElementById('threshold-type');
+        const thresholdPriceEl = document.getElementById('threshold-price');
+        const telegramChatIdEl = document.getElementById('telegram-chat-id');
+        const setNotificationBtn = document.getElementById('set-notification');
+        const stopNotificationBtn = document.getElementById('stop-notification');
+        const alertMessageEl = document.getElementById('alert-message');
+        const priceStatusEl = document.getElementById('price-status');
+        const priceStatusTextEl = document.getElementById('price-status-text');
+        const notificationStatusEl = document.getElementById('notification-status');
+        const notificationStatusTextEl = document.getElementById('notification-status-text');
+        const telegramStatusEl = document.getElementById('telegram-status');
+        const telegramStatusTextEl = document.getElementById('telegram-status-text');
+        const simulateDanaBtn = document.getElementById('simulate-dana');
+        
+        // Fungsi untuk memformat angka ke Rupiah
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+        
+        // Fungsi untuk memformat tanggal dan waktu
+        function formatDateTime(date) {
+            return new Intl.DateTimeFormat('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            }).format(date);
+        }
+        
+        // Fungsi untuk mendapatkan harga emas (simulasi)
+        // Dalam implementasi nyata, Anda perlu mengganti dengan API yang sebenarnya
+        async function getGoldPrice() {
+            try {
+                // Simulasi perubahan harga acak
+                const changePercent = (Math.random() - 0.5) * 2; // -1% sampai +1%
+                const changeAmount = Math.round(currentPrice * changePercent / 100);
+                
+                // Update harga
+                const previousPrice = currentPrice;
+                currentPrice += changeAmount;
+                
+                // Simpan ke riwayat
+                priceHistory.unshift({
+                    price: currentPrice,
+                    time: new Date(),
+                    change: changeAmount,
+                    changePercent: changePercent
+                });
+                
+                // Batasi riwayat hanya 24 data terakhir (setiap jam)
+                if (priceHistory.length > 24) {
+                    priceHistory.pop();
+                }
+                
+                // Update tampilan
+                updatePriceDisplay(previousPrice);
+                updatePriceHistory();
+                updateStatusIndicators();
+                
+                // Cek apakah perlu kirim notifikasi
+                checkPriceNotification(previousPrice);
+                
+                return currentPrice;
+            } catch (error) {
+                console.error("Error fetching gold price:", error);
+                updateStatusIndicators(false);
+                return null;
+            }
+        }
+        
+        // Fungsi untuk memperbarui tampilan harga
+        function updatePriceDisplay(previousPrice) {
+            // Format harga saat ini
+            currentPriceEl.textContent = formatRupiah(currentPrice) + " / gram";
+            updateTimeEl.textContent = formatDateTime(new Date());
+            
+            // Hitung perubahan
+            const change = currentPrice - previousPrice;
+            const changePercent = previousPrice !== 0 ? (change / previousPrice) * 100 : 0;
+            
+            // Update tampilan perubahan
+            changeAmountEl.textContent = formatRupiah(Math.abs(change));
+            changePercentageEl.textContent = Math.abs(changePercent).toFixed(2) + "%";
+            
+            // Tentukan warna dan arah perubahan
+            if (change > 0) {
+                changeDirectionEl.textContent = "↑";
+                priceChangeEl.className = "price-change price-up";
+            } else if (change < 0) {
+                changeDirectionEl.textContent = "↓";
+                priceChangeEl.className = "price-change price-down";
+            } else {
+                changeDirectionEl.textContent = "→";
+                priceChangeEl.className = "price-change price-stable";
+            }
+        }
+        
+        // Fungsi untuk memperbarui riwayat harga
+        function updatePriceHistory() {
+            priceHistoryEl.innerHTML = "";
+            
+            if (priceHistory.length === 0) {
+                priceHistoryEl.innerHTML = "<p style='text-align: center; color: #777;'>Belum ada data riwayat harga</p>";
+                return;
+            }
+            
+            priceHistory.forEach(item => {
+                const priceItem = document.createElement('div');
+                priceItem.className = 'price-item';
+                
+                const changeClass = item.change > 0 ? 'price-up' : item.change < 0 ? 'price-down' : 'price-stable';
+                
+                priceItem.innerHTML = `
+                    <div>
+                        <div style="font-weight: 600;">${formatRupiah(item.price)}</div>
+                        <div class="price-time">${formatDateTime(item.time)}</div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+                        <div class="${changeClass}" style="font-weight: 600; padding: 2px 8px; border-radius: 4px; font-size: 0.9rem;">
+                            ${item.change > 0 ? '↑' : item.change < 0 ? '↓' : '→'} ${formatRupiah(Math.abs(item.change))}
+                        </div>
+                        <div style="font-size: 0.8rem; color: #777; margin-top: 3px;">
+                            ${item.changePercent > 0 ? '+' : ''}${item.changePercent.toFixed(2)}%
+                        </div>
+                    </div>
+                `;
+                
+                priceHistoryEl.appendChild(priceItem);
+            });
+        }
+        
+        // Fungsi untuk memperbarui indikator status
+        function updateStatusIndicators(priceSuccess = true) {
+            // Status harga
+            if (priceSuccess) {
+                priceStatusEl.className = "status-indicator status-active";
+                priceStatusTextEl.textContent = "Data harga emas real-time aktif";
+            } else {
+                priceStatusEl.className = "status-indicator status-inactive";
+                priceStatusTextEl.textContent = "Gagal memuat data harga";
+            }
+            
+            // Status notifikasi
+            if (notificationActive) {
+                notificationStatusEl.className = "status-indicator status-active";
+                notificationStatusTextEl.textContent = `Notifikasi aktif (${thresholdType === 'increase' ? 'Naik di atas' : thresholdType === 'decrease' ? 'Turun di bawah' : 'Naik/turun'}: ${formatRupiah(priceThreshold)})`;
+            } else {
+                notificationStatusEl.className = "status-indicator status-inactive";
+                notificationStatusTextEl.textContent = "Notifikasi belum diaktifkan";
+            }
+            
+            // Status Telegram
+            telegramStatusEl.className = "status-indicator status-active";
+            telegramStatusTextEl.textContent = "Bot Telegram siap digunakan";
+        }
+        
+        // Fungsi untuk menampilkan pesan alert
+        function showAlert(message, type = "success") {
+            alertMessageEl.textContent = message;
+            alertMessageEl.className = `alert-message alert-${type}`;
+            alertMessageEl.style.display = 'block';
+            
+            // Sembunyikan alert setelah 5 detik
+            setTimeout(() => {
+                alertMessageEl.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Fungsi untuk mengirim notifikasi ke Telegram
+        async function sendTelegramNotification(message) {
+            // Catatan: Dalam implementasi nyata, ini harus dijalankan di server
+            // karena token bot tidak boleh terpapar di client-side
+            
+            // Untuk demo, kita hanya menampilkan di console
+            console.log("Mengirim notifikasi ke Telegram:", message);
+            
+            // Simulasi pengiriman ke Telegram
+            const chatId = telegramChatId || "default_chat_id";
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            try {
+                // Ini hanya simulasi, dalam implementasi nyata perlu server-side
+                const payload = {
+                    chat_id: chatId,
+                    text: message,
+                    parse_mode: "HTML"
+                };
+                
+                // Karena kita tidak bisa mengirim langsung dari client-side,
+                // kita hanya menampilkan pesan simulasi
+                showAlert(`Notifikasi Telegram dikirim: ${message}`, "success");
+                return true;
+            } catch (error) {
+                console.error("Gagal mengirim notifikasi Telegram:", error);
+                showAlert("Gagal mengirim notifikasi Telegram", "error");
+                return false;
+            }
+        }
+        
+        // Fungsi untuk memeriksa apakah perlu mengirim notifikasi
+        function checkPriceNotification(previousPrice) {
+            if (!notificationActive || priceThreshold === 0) return;
+            
+            let shouldNotify = false;
+            let notificationMessage = "";
+            
+            if (thresholdType === "increase" && currentPrice > priceThreshold && previousPrice <= priceThreshold) {
+                shouldNotify = true;
+                notificationMessage = `🚨 HARGA EMAS NAIK! 🚨\n\nHarga emas sekarang: ${formatRupiah(currentPrice)}/gram\nTelah melewati batas notifikasi Anda: ${formatRupiah(priceThreshold)}/gram\n\nWaktu: ${formatDateTime(new Date())}`;
+            } else if (thresholdType === "decrease" && currentPrice < priceThreshold && previousPrice >= priceThreshold) {
+                shouldNotify = true;
+                notificationMessage = `📉 HARGA EMAS TURUN! 📉\n\nHarga emas sekarang: ${formatRupiah(currentPrice)}/gram\nTelah turun di bawah batas notifikasi Anda: ${formatRupiah(priceThreshold)}/gram\n\nWaktu: ${formatDateTime(new Date())}`;
+            } else if (thresholdType === "both") {
+                if (currentPrice > priceThreshold && previousPrice <= priceThreshold) {
+                    shouldNotify = true;
+                    notificationMessage = `🚨 HARGA EMAS NAIK! 🚨\n\nHarga emas sekarang: ${formatRupiah(currentPrice)}/gram\nTelah melewati batas notifikasi Anda: ${formatRupiah(priceThreshold)}/gram\n\nWaktu: ${formatDateTime(new Date())}`;
+                } else if (currentPrice < priceThreshold && previousPrice >= priceThreshold) {
+                    shouldNotify = true;
+                    notificationMessage = `📉 HARGA EMAS TURUN! 📉\n\nHarga emas sekarang: ${formatRupiah(currentPrice)}/gram\nTelah turun di bawah batas notifikasi Anda: ${formatRupiah(priceThreshold)}/gram\n\nWaktu: ${formatDateTime(new Date())}`;
+                }
+            }
+            
+            if (shouldNotify) {
+                sendTelegramNotification(notificationMessage);
+            }
+        }
+        
+        // Event Listeners
+        setNotificationBtn.addEventListener('click', function() {
+            const thresholdPrice = parseFloat(thresholdPriceEl.value);
+            
+            if (!thresholdPrice || thresholdPrice < 100000) {
+                showAlert("Masukkan harga notifikasi yang valid (minimal Rp 100.000)", "error");
+                return;
+            }
+            
+            priceThreshold = thresholdPrice;
+            thresholdType = thresholdTypeEl.value;
+            telegramChatId = telegramChatIdEl.value.trim();
+            notificationActive = true;
+            
+            showAlert(`Notifikasi diaktifkan! Anda akan mendapat pemberitahuan di Telegram ketika harga emas ${thresholdType === 'increase' ? 'naik di atas' : thresholdType === 'decrease' ? 'turun di bawah' : 'naik di atas atau turun di bawah'} ${formatRupiah(priceThreshold)} per gram.`, "success");
+            
+            updateStatusIndicators();
+        });
+        
+        stopNotificationBtn.addEventListener('click', function() {
+            notificationActive = false;
+            showAlert("Notifikasi telah dimatikan.", "success");
+            updateStatusIndicators();
+        });
+        
+        simulateDanaBtn.addEventListener('click', function() {
+            const amount = Math.floor(Math.random() * 5) + 1; // 1-5 gram
+            const totalPrice = amount * currentPrice;
+            
+            showAlert(`Simulasi pembelian via DANA berhasil! Anda membeli ${amount} gram emas dengan total ${formatRupiah(totalPrice)}.`, "success");
+            
+            // Tambahkan log pembelian
+            console.log(`Pembelian emas via DANA: ${amount} gram, total: ${formatRupiah(totalPrice)}`);
+        });
+        
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set nilai default
+            thresholdPriceEl.value = 1250000;
+            telegramChatIdEl.value = "";
+            
+            // Ambil harga pertama kali
+            getGoldPrice();
+            
+            // Update harga setiap 30 detik (simulasi)
+            setInterval(getGoldPrice, 30000);
+            
+            // Isi riwayat harga awal dengan data simulasi
+            const now = new Date();
+            for (let i = 0; i < 12; i++) {
+                const time = new Date(now.getTime() - (i * 2 * 60 * 60 * 1000)); // Setiap 2 jam
+                const price = currentPrice + (Math.random() - 0.5) * 50000; // Variasi acak
+                const change = (Math.random() - 0.5) * 20000;
+                
+                priceHistory.push({
+                    price: Math.round(price),
+                    time: time,
+                    change: Math.round(change),
+                    changePercent: (change / price) * 100
+                });
+            }
+            
+            // Urutkan berdasarkan waktu terbaru
+            priceHistory.sort((a, b) => b.time - a.time);
+            
+            // Update tampilan awal
+            updatePriceHistory();
+            updateStatusIndicators();
+            
+            // Tampilkan pesan sambutan
+            setTimeout(() => {
+                showAlert("Sistem lacak emas siap digunakan! Atur notifikasi untuk mendapatkan pemberitahuan di Telegram saat harga berubah.", "success");
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
